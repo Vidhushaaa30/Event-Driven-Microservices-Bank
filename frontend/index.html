@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>VBank Dashboard</title>
+
+<style>
+
+body{
+font-family:system-ui;
+background:#0f172a;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+width:420px;
+background:#1e293b;
+padding:30px;
+border-radius:12px;
+box-shadow:0 15px 30px rgba(0,0,0,0.5);
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+}
+
+.section{
+margin-bottom:25px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:8px;
+border:none;
+border-radius:6px;
+background:#334155;
+color:white;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:12px;
+border:none;
+border-radius:6px;
+background:#22c55e;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#16a34a;
+}
+
+#output{
+margin-top:20px;
+background:#020617;
+padding:12px;
+border-radius:6px;
+font-size:13px;
+}
+
+#transactions{
+margin-top:10px;
+padding-left:15px;
+}
+
+#transactions li{
+margin-bottom:6px;
+}
+
+#alerts{
+margin-top:15px;
+padding:10px;
+border-radius:6px;
+background:#7f1d1d;
+display:none;
+}
+
+#notifications{
+margin-top:15px;
+padding:10px;
+border-radius:6px;
+background:#1e3a8a;
+display:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>VBank</h1>
+
+<div class="section">
+
+<h3>Create Account</h3>
+
+<input id="name" placeholder="Name">
+<input id="balance" placeholder="Initial Balance">
+
+<button onclick="createAccount()">Create Account</button>
+
+</div>
+
+
+<div class="section">
+
+<h3>Send Transaction</h3>
+
+<input id="accountId" placeholder="Account ID">
+<input id="amount" placeholder="Amount">
+
+<button onclick="createTransaction()">Send Transaction</button>
+
+</div>
+
+<div id="alerts"></div>
+<div id="notifications"></div>
+
+<div id="output"></div>
+
+<h3 style="margin-top:20px">Transaction History</h3>
+<ul id="transactions"></ul>
+
+</div>
+
+
+<script>
+
+async function createAccount(){
+
+const name=document.getElementById("name").value
+const balance=document.getElementById("balance").value
+
+const res=await fetch("http://localhost:3001/account",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({name,balance})
+})
+
+const data=await res.json()
+
+document.getElementById("output").innerText =
+"Account Created:\n"+JSON.stringify(data,null,2)
+
+document.getElementById("accountId").value=data.id
+
+}
+
+function addTransaction(txn){
+
+const list=document.getElementById("transactions")
+
+const item=document.createElement("li")
+
+item.textContent=`Account ${txn.accountId} → ₹${txn.amount}`
+
+list.prepend(item)
+
+}
+
+async function createTransaction(){
+
+const accountId=document.getElementById("accountId").value
+const amount=document.getElementById("amount").value
+
+const res=await fetch("http://localhost:3002/transaction",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({accountId,amount})
+})
+
+const data=await res.json()
+
+document.getElementById("output").innerText =
+"Transaction Completed:\n"+JSON.stringify(data.transaction,null,2)
+
+addTransaction(data.transaction)
+
+if(data.fraudAlert){
+alert("⚠️ FRAUD ALERT: Suspicious transaction detected")
+}
+
+}
+
+</script>
+
+</body>
+</html>
