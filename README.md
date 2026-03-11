@@ -1,47 +1,131 @@
-# Event-Driven Banking Microservices System
+# Event-Driven Microservices Bank (VBank)
 
-This project demonstrates a simplified microservices architecture for a banking system.
+![Node.js](https://img.shields.io/badge/Node.js-Backend-green)
+![Express](https://img.shields.io/badge/Express.js-API-lightgrey)
+![Architecture](https://img.shields.io/badge/Architecture-Microservices-blue)
+![Event Driven](https://img.shields.io/badge/Pattern-Event--Driven-orange)
 
-## Services
+A simplified banking system built using **microservices architecture** and **event-driven communication**.  
+The system simulates core banking operations such as **account creation, transaction processing, fraud detection, and notifications** through independent services.
 
-### Fraud Detection Service
-Analyzes transaction data and calculates fraud risk levels.
+## System Architecture
+```
+Frontend Dashboard
+|
+v
+Transaction Service
+|
+v
+Event Bus
+/
+Fraud Service Notification Service
+```
+---
 
-Endpoint:
-POST /fraud/check
+## Features
 
-### Notification Service
-Simulates sending SMS and email notifications after transactions.
+- Account creation service  
+- Transaction processing using REST APIs  
+- Fraud detection for high-value transactions  
+- Notification generation after transactions  
+- Event-driven communication using Node.js EventEmitter  
+- Dashboard UI to perform transactions and view history  
 
-Endpoint:
-POST /notify
+---
 
-## Architecture
+## Tech Stack
 
-Client / Postman
+**Backend**
+- Node.js
+- Express.js
 
-        |
+**Frontend**
+- HTML
+- CSS
+- JavaScript
 
-Fraud Service (3003)
+**Architecture**
+- Microservices
+- Event-Driven Architecture
+- REST APIs
 
-Notification Service (3004)
+---
+## Screenshots
 
-## Technologies Used
+<img width="1898" height="879" alt="image" src="https://github.com/user-attachments/assets/22b62660-a652-4593-91b6-ef6aefa3807a" />
 
-Node.js  
-Express.js  
-REST APIs  
+<img width="1128" height="331" alt="image" src="https://github.com/user-attachments/assets/a0e942da-ce04-40ee-97c2-57c378da99c4" />
 
-## Running the Services
+## Project Structure
+```
+Event-Driven-Microservices-Bank
+│
+├── account-service
+│ └── server.js
+│
+├── transaction-service
+│ └── server.js
+│
+├── fraud-service
+│ └── server.js
+│
+├── notification-service
+│ └── server.js
+│
+├── frontend
+│ └── index.html
+│
+├── event-bus.js
+├── main.js
+└── README.md
+```
 
-Fraud Service
+---
 
-cd fraud-service  
-npm install  
-node server.js
+## Running the Project
 
-Notification Service
+Clone the repository and start the services:
+git clone https://github.com/Vidhushaaa30/Event-Driven-Microservices-Bank.git
+```
+cd Event-Driven-Microservices-Bank
+npm install
+node main.js
+```
 
-cd notification-service  
-npm install  
-node server.js
+Then open the frontend dashboard:
+
+```
+frontend/index.html
+```
+
+in your browser.
+
+---
+
+## Demo Workflow
+
+1. Create a bank account  
+2. Perform a transaction  
+3. Fraud detection checks the transaction amount  
+4. Notification is generated  
+5. Transaction appears in the dashboard history  
+
+---
+
+## Concepts Demonstrated
+
+- Microservices architecture  
+- Event-driven systems  
+- REST API development  
+- Service decoupling using an event bus  
+- Simulation of basic banking operations  
+
+---
+
+## Future Improvements
+
+- Add database integration (MongoDB / PostgreSQL)  
+- Containerize services using Docker  
+- Use message brokers like Kafka or RabbitMQ  
+- Implement authentication and user accounts  
+- Add real-time UI updates
